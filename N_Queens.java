@@ -24,10 +24,6 @@ public class N_Queens
                 return false;
             if( r - i >= 0 && c + i < n && b[r-i][c+i] == 1)
                 return false;
-            if( r + i < n && c - i >= 0 && b[r+i][c-i] == 1)
-                return false;
-            if( r + i < n && c + i < n && b[r+i][c+i] == 1)
-                return false;
         }
         return true;
     }
@@ -52,7 +48,7 @@ public class N_Queens
                 }
                 placeQ(row,col+1);
             }
-            else if( row - c <= 0 )
+            else if( row - c < 0 )
                 placeQ(row+1,0);
         }
     }
