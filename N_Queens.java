@@ -15,15 +15,19 @@ public class N_Queens
 
     public boolean check(int r, int c)
     {
-        int i, j;
+        int i;
         for ( i = 0 ; i < n ; i++ )
         {
-            for ( j = 0 ; j < n ; j++ )
-            {
-                if ( i == r || j == c || ( i + j ) == ( r + c ) || ( i-j)== r - c )
-                    if( b[i][j] == 1)
-                        return false;
-            }
+            if( b[r][i] == 1 || b[i][c] == 1)
+                return false;
+            if( r - i >= 0 && c - i >= 0 && b[r-i][c-i] == 1)
+                return false;
+            if( r - i >= 0 && c + i < n && b[r-i][c+i] == 1)
+                return false;
+            if( r + i < n && c - i >= 0 && b[r+i][c-i] == 1)
+                return false;
+            if( r + i < n && c + i < n && b[r+i][c+i] == 1)
+                return false;
         }
         return true;
     }
