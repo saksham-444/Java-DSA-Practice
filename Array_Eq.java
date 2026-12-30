@@ -27,23 +27,26 @@ public class Array_Eq
 
     public void search( int sum )
     {
-        int s = 0;
-        if( sum == 0)
-        {
-            print(0);
-            print(l-1);
-        }
+        int s = 0, t = 0;
+        int ans[] = new int[l];
         for( int i = 0 ; i < l ; i++ )
         {
             if( 2 * s == sum - a[i])
-                print(i);
+            {
+                ans[t] = i+1;
+                ++t;
+            }
             s = s + a[i];
         }
+        if( t == 0 )
+            System.out.println("No summation equilibrium found");
+        else
+            print(ans);
     }
 
-    public void print( int a)
+    public void print( int ans[])
     {
-        System.out.println("The summation equilibrium of this array is at: "+(a+1)+" position1\n");
+        System.out.println("The summation equilibrium of this array is at: " + Arrays.toString(ans) + " position(s)");
     }
 
     public static void main(String []args)
